@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>حوقلة بنية الشفاء العاجل</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Amiri & Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                        serif: ['Amiri', 'serif'],
+                    },
+                    colors: {
+                        ivory: '#FAF8F5',
+                        emeraldDeep: '#064E3B',
+                        emeraldSoft: '#047857',
+                        goldAccent: '#C5A059',
+                        goldLight: '#F3E8D2',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom animations & subtle background pattern */
+        body {
+            background-color: #FAF8F5;
+            background-image: 
+                radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.08) 0%, rgba(250, 248, 245, 0) 60%),
+                url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23064E3B' fill-opacity='0.03'%3E%3Cpath d='M30 0l8.66 15L55 15l-8.66 15L55 45l-16.34 0L30 60l-8.66-15L5 45l8.66-15L5 15l16.34 0z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+
+        .tasbih-btn {
+            touch-action: manipulation;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        /* Tactile button ripple effect */
+        @keyframes ripple {
+            0% {
+                transform: scale(0.95);
+                opacity: 0.6;
+            }
+            100% {
+                transform: scale(1.35);
+                opacity: 0;
+            }
+        }
+
+        .animate-ripple {
+            animation: ripple 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Floating +1 text animation */
+        @keyframes floatUp {
+            0% {
+                transform: translate(-50%, 0) scale(0.9);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(-50%, -48px) scale(1.15);
+                opacity: 0;
+            }
+        }
+
+        .animate-float-up {
+            animation: floatUp 0.7s ease-out forwards;
+        }
+
+        /* Gentle pulse for the outer ring */
+        @keyframes softPulse {
+            0%, 100% {
+                box-shadow: 0 0 0 0 rgba(197, 160, 89, 0.25), 0 12px 30px -8px rgba(6, 78, 59, 0.25);
+            }
+            50% {
+                box-shadow: 0 0 0 10px rgba(197, 160, 89, 0), 0 16px 35px -8px rgba(6, 78, 59, 0.35);
+            }
+        }
+
+        .btn-glow {
+            animation: softPulse 3.5s infinite ease-in-out;
+        }
+
+        /* Smooth fade for Dua text */
+        .dua-fade {
+            transition: opacity 0.25s ease-in-out, transform 0.25s ease-in-out;
+        }
+    </style>
+</head>
+<body class="min-h-screen text-gray-800 font-sans flex flex-col items-center justify-between px-4 py-6 sm:py-8 overflow-x-hidden">
+
+    <!-- Main Container -->
+    <main class="w-full max-w-md mx-auto flex flex-col items-center space-y-6">
+
+        <!-- Header Section -->
+        <header class="text-center w-full space-y-2.5">
+            <!-- Decorative Islamic Star / Ornament -->
+            <div class="flex items-center justify-center gap-2 text-goldAccent opacity-90">
+                <span class="h-[1px] w-10 bg-gradient-to-l from-goldAccent to-transparent"></span>
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2L14.4 7.6L20.5 8.2L15.9 12.2L17.3 18.2L12 15L6.7 18.2L8.1 12.2L3.5 8.2L9.6 7.6L12 2Z" opacity="0.25"/>
+                    <path d="M12 3.8L13.8 8.2L18.5 8.6L14.9 11.7L16 16.3L12 13.8L8 16.3L9.1 11.7L5.5 8.6L10.2 8.2L12 3.8Z"/>
+                </svg>
+                <span class="h-[1px] w-10 bg-gradient-to-r from-goldAccent to-transparent"></span>
+            </div>
+
+            <h1 class="font-serif text-3xl sm:text-4xl font-bold text-emeraldDeep tracking-wide">
+                حوقلة بنية الشفاء العاجل
+            </h1>
+
+            <!-- Permanent Recipient Name Pill -->
+            <div class="inline-flex items-center gap-2 bg-emerald-50/90 border border-emerald-200/80 rounded-full px-5 py-1.5 shadow-sm">
+                <span class="w-2 h-2 rounded-full bg-goldAccent"></span>
+                <span class="text-emeraldDeep font-bold text-sm sm:text-base">لأخت زميلنا أحمد خالد</span>
+                <span class="w-2 h-2 rounded-full bg-goldAccent"></span>
+            </div>
+
+            <p class="text-sm sm:text-base text-gray-600 leading-relaxed max-w-xs mx-auto pt-1">
+                اللهم اشفها شفاءً لا يغادر سقماً، وألبسها ثوب الصحة والعافية
+            </p>
+        </header>
+
+        <!-- Real-Time Global Counter Card -->
+        <section class="w-full bg-white/95 backdrop-blur-sm rounded-2xl border border-goldAccent/35 shadow-sm p-4 sm:p-5 space-y-3.5 relative overflow-hidden">
+            <div class="absolute top-0 right-0 left-0 h-1 bg-gradient-to-l from-emeraldDeep via-goldAccent to-emeraldDeep opacity-85"></div>
+            
+            <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                    <span class="text-sm font-bold text-emeraldDeep">إجمالي الحوقلات</span>
+                </div>
+                <!-- Live Status Badge -->
+                <div id="liveStatusBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200/80 text-[11px] font-medium text-emerald-700">
+                    <span class="relative flex h-2 w-2">
+                        <span id="liveDotPing" class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                        <span id="liveDotSolid" class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                    </span>
+                    <span id="liveStatusText">جاري الاتصال...</span>
+                </div>
+            </div>
+
+            <div class="flex items-end justify-between pt-1">
+                <div class="flex items-baseline gap-2">
+                    <span id="globalCounterDisplay" class="text-4xl sm:text-5xl font-bold text-emeraldDeep tabular-nums tracking-tight">0</span>
+                    <span class="text-xs sm:text-sm text-emerald-700 font-medium">حوقلة</span>
+                </div>
+                <div class="bg-goldLight/60 border border-goldAccent/30 rounded-xl px-3 py-1.5 text-center">
+                    <span class="block text-[10px] text-amber-900/70">الهدف الجماعي</span>
+                    <span id="milestoneTarget" class="text-sm font-bold text-amber-900 tabular-nums">10,000</span>
+                </div>
+            </div>
+
+            <!-- Total Visits Live Bar -->
+            <div class="flex items-center justify-between bg-emerald-50/60 border border-emerald-100 rounded-xl px-3.5 py-2">
+                <div class="flex items-center gap-2 text-emeraldDeep text-xs sm:text-sm font-medium">
+                    <svg class="w-4 h-4 text-emerald-700 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
+                    </svg>
+                    <span>عدد الزيارات</span>
+                </div>
+                <div class="flex items-baseline gap-1">
+                    <span id="visitsDisplay" class="text-base font-bold text-emeraldDeep tabular-nums">0</span>
+                    <span class="text-[11px] text-emerald-700">زائر</span>
+                </div>
+            </div>
+
+            <!-- Community Progress Bar -->
+            <div class="space-y-1.5">
+                <div class="w-full h-2.5 bg-emerald-50 rounded-full overflow-hidden border border-emerald-100">
+                    <div id="progressBar" class="h-full bg-gradient-to-l from-goldAccent via-emerald-600 to-emeraldDeep rounded-full transition-all duration-300 ease-out" style="width: 0%;"></div>
+                </div>
+                <div class="flex justify-between text-[11px] text-gray-500 px-0.5">
+                    <span id="progressText">شارك بالذكر لرفع العداد الجماعي</span>
+                    <span id="progressPercent" class="tabular-nums font-medium text-emerald-700">0%</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Hawqala Counter Section -->
+        <section class="w-full flex flex-col items-center space-y-5 py-1">
+            
+            <!-- Tactile Circular Button Wrapper -->
+            <div class="relative flex items-center justify-center">
+                <!-- Ripple Container -->
+                <div id="rippleContainer" class="absolute inset-0 pointer-events-none flex items-center justify-center"></div>
+
+                <!-- Main Button -->
+                <button 
+                    id="hawqalaBtn"
+                    type="button"
+                    aria-label="لا حول ولا قوة إلا بالله العلي العظيم - اضغط للعد"
+                    class="tasbih-btn btn-glow relative w-56 h-56 sm:w-64 sm:h-64 rounded-full bg-gradient-to-br from-emerald-700 via-emeraldDeep to-emerald-950 text-ivory flex flex-col items-center justify-center p-6 text-center border-4 border-goldAccent/80 shadow-xl active:scale-95 transition-transform duration-150 focus:outline-none focus:ring-4 focus:ring-emerald-500/30 cursor-pointer select-none">
+                    
+                    <!-- Inner Decorative Ring -->
+                    <span class="absolute inset-2.5 rounded-full border border-goldLight/30 pointer-events-none"></span>
+
+                    <span class="font-serif text-2xl sm:text-3xl font-bold leading-snug drop-shadow-sm">
+                        لا حول ولا قوة
+                        <br>
+                        إلا بالله
+                    </span>
+                    <span class="font-serif text-base sm:text-lg text-goldLight/90 mt-1">
+                        العلي العظيم
+                    </span>
+                    <span class="mt-3 text-[11px] text-emerald-200/75 tracking-wide">
+                        اضغط للتسبيح
+                    </span>
+                </button>
+            </div>
+
+            <!-- Personal Contribution Card -->
+            <div class="w-full bg-white/90 backdrop-blur-sm rounded-2xl border border-emerald-100 shadow-sm px-4 py-3 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emeraldDeep flex items-center justify-center border border-emerald-100">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                        </svg>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="text-xs text-gray-500">مساهمتك</span>
+                        <div class="flex items-baseline gap-1.5">
+                            <span id="personalCounterDisplay" class="text-2xl font-bold text-emeraldDeep tabular-nums">0</span>
+                            <span class="text-xs text-emerald-700 font-medium">مرة</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reset Personal Counter Button -->
+                <button 
+                    id="resetBtn"
+                    type="button"
+                    aria-label="تصفير عدادك الشخصي"
+                    title="تصفير عدادك الشخصي فقط"
+                    class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-gray-100 hover:bg-red-50 text-gray-500 hover:text-red-600 text-xs font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-red-300">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                    </svg>
+                    <span>تصفير</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Healing Dua Card -->
+        <section class="w-full bg-white/90 backdrop-blur-sm rounded-2xl border border-emerald-100 shadow-sm p-5 relative overflow-hidden">
+            <!-- Subtle Gold Top Accent -->
+            <div class="absolute top-0 right-0 left-0 h-1 bg-gradient-to-l from-emerald-600 via-goldAccent to-emerald-600 opacity-75"></div>
+
+            <div class="flex items-center justify-between mb-3">
+                <div class="flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-goldAccent"></span>
+                    <h2 class="font-bold text-emeraldDeep text-base">دعاء للشفاء</h2>
+                </div>
+                <span id="duaIndexDisplay" class="text-xs text-gray-400 tabular-nums">1 / 5</span>
+            </div>
+
+            <p id="duaText" class="dua-fade font-serif text-lg sm:text-xl text-gray-700 leading-loose min-h-[5.5rem] flex items-center">
+                اللهم رب الناس، أذهب البأس، اشفِ أنت الشافي، لا شفاء إلا شفاؤك، شفاءً لا يغادر سقماً.
+            </p>
+
+            <div class="flex items-center justify-between pt-3 mt-2 border-t border-gray-100">
+                <button 
+                    id="copyDuaBtn"
+                    type="button"
+                    class="inline-flex items-center gap-1.5 text-xs font-medium text-gray-500 hover:text-emeraldDeep px-2.5 py-1.5 rounded-lg hover:bg-emerald-50 transition-colors">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                    </svg>
+                    <span>نسخ الدعاء</span>
+                </button>
+
+                <div class="flex items-center gap-2">
+                    <button 
+                        id="prevDuaBtn"
+                        type="button"
+                        aria-label="الدعاء السابق"
+                        class="p-2 rounded-xl text-emeraldDeep bg-emerald-50 hover:bg-emerald-100 transition-colors focus:outline-none focus:ring-2 focus:ring-emerald-300">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+                        </svg>
+                    </button>
+                    <button 
+                        id="nextDuaBtn"
+                        type="button"
+                        aria-label="الدعاء التالي"
+                        class="p-2 rounded-xl text-emeraldDeep bg-emerald-50 hover:bg-emerald-100 transition-colors focus:outline-none focus:ring-2 focus:ring-emerald-300">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Share Section -->
+        <section class="w-full bg-white/90 backdrop-blur-sm rounded-2xl border border-goldAccent/25 shadow-sm p-4 space-y-3">
+            <div class="text-center">
+                <h2 class="font-bold text-emeraldDeep text-sm sm:text-base">شارك الأجر مع الأهل والأصدقاء</h2>
+                <p class="text-xs text-gray-500 mt-0.5">أرسل الرابط ليشارك الجميع في الحوقلة ويرتفع العداد الجماعي</p>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+                <button 
+                    id="whatsappShareBtn"
+                    type="button"
+                    class="py-3 px-3 rounded-xl bg-emeraldDeep hover:bg-emerald-900 text-ivory font-medium text-xs sm:text-sm shadow-sm active:scale-[0.98] transition-all flex items-center justify-center gap-2 focus:outline-none focus:ring-4 focus:ring-emerald-500/30">
+                    <svg class="w-4 h-4 text-goldLight shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.094c-.25.703-1.438 1.344-2 1.422-.516.078-1.188.109-1.922-.125-.453-.141-1.031-.344-1.766-.656-3.109-1.344-5.141-4.5-5.297-4.703-.156-.203-1.266-1.688-1.266-3.219 0-1.531.797-2.281 1.078-2.594.281-.313.625-.391.828-.391.203 0 .422.016.609.016.188 0 .453-.078.703.531.25.609.859 2.094.938 2.25.078.156.125.344.031.547-.094.203-.141.328-.281.5-.141.172-.297.375-.422.5-.141.141-.281.297-.125.563.156.266.703 1.156 1.516 1.875 1.047.922 1.922 1.219 2.188 1.344.266.125.422.109.578-.063.156-.172.672-.781.859-1.047.188-.266.359-.219.609-.125.25.094 1.594.75 1.859.891.266.141.453.203.516.313.063.109.063.641-.188 1.344z"/>
+                    </svg>
+                    <span>مشاركة واتساب</span>
+                </button>
+
+                <button 
+                    id="copyLinkBtn"
+                    type="button"
+                    class="py-3 px-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emeraldDeep border border-emerald-200 font-medium text-xs sm:text-sm active:scale-[0.98] transition-all flex items-center justify-center gap-2 focus:outline-none focus:ring-4 focus:ring-emerald-500/20">
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/>
+                    </svg>
+                    <span>نسخ الرابط</span>
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-8 text-center text-xs text-gray-400">
+        <p>تقبل الله منكم وجعلها في ميزان حسناتكم</p>
+    </footer>
+
+    <!-- Reset Confirmation Modal -->
+    <div id="resetModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/40 backdrop-blur-xs p-4">
+        <div class="bg-white rounded-2xl w-full max-w-sm p-5 shadow-2xl border border-gray-100 space-y-4 text-center">
+            <div class="w-12 h-12 rounded-full bg-red-50 text-red-500 flex items-center justify-center mx-auto">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                </svg>
+            </div>
+            <div class="space-y-1">
+                <h3 class="font-bold text-gray-800 text-lg">تصفير عدادك الشخصي؟</h3>
+                <p class="text-sm text-gray-500">سيتم تصفير مساهمتك الشخصية فقط، ولن يتأثر الإجمالي الجماعي للجميع.</p>
+            </div>
+            <div class="flex items-center justify-center gap-3 pt-2">
+                <button id="cancelResetBtn" type="button" class="flex-1 py-2.5 rounded-xl text-sm font-medium text-gray-600 bg-gray-100 hover:bg-gray-200 transition-colors">تراجع</button>
+                <button id="confirmResetBtn" type="button" class="flex-1 py-2.5 rounded-xl text-sm font-medium text-white bg-red-600 hover:bg-red-700 transition-colors">نعم، تصفير</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
+        <div class="bg-emeraldDeep text-ivory text-sm px-5 py-2.5 rounded-full shadow-lg border border-goldAccent/40 flex items-center gap-2 whitespace-nowrap">
+            <span class="w-2 h-2 rounded-full bg-goldAccent"></span>
+            <span id="toastMessage">تم النسخ بنجاح</span>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, onSnapshot, increment } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // =========================================================================
+        // إعدادات Firebase للرفع على GitHub Pages
+        // الصق بيانات مشروعك من Firebase Console هنا عند رفع الملف كـ index.html
+        // =========================================================================
+        const GITHUB_PAGES_FIREBASE_CONFIG = {
+            apiKey: "YOUR_API_KEY",
+            authDomain: "YOUR_PROJECT.firebaseapp.com",
+            projectId: "YOUR_PROJECT_ID",
+            storageBucket: "YOUR_PROJECT.appspot.com",
+            messagingSenderId: "YOUR_SENDER_ID",
+            appId: "YOUR_APP_ID"
+        };
+
+        /**
+         * Collective Real-Time Hawqala Healing Counter
+         * Syncs global total count and total visits via Firestore with optimistic UI & batched writes.
+         */
+        const RECIPIENT_NAME = 'أخت زميلنا أحمد خالد';
+        const COMMUNITY_MILESTONES = [10000, 25000, 50000, 100000, 250000, 500000, 1000000];
+        const PERSONAL_STORAGE_KEY = 'hawqala_personal_count_ahmed_khaled';
+        const VISIT_STORAGE_KEY = 'hawqala_visited_ahmed_khaled';
+
+        const HEALING_DUAS = [
+            'اللهم رب الناس، أذهب البأس، اشفِ أنت الشافي، لا شفاء إلا شفاؤك، شفاءً لا يغادر سقماً.',
+            'اللهم يا من شفيت أيوب وكشفت ضر يعقوب، اشفِ أخت زميلنا أحمد خالد بعد عمليتها، وخفف عنها كل ألم، وردّ عليها عافيتها عاجلاً غير آجل.',
+            'أسأل الله العظيم رب العرش العظيم أن يشفيها، ويعافيها، ويتمم شفاءها على خير، ويقومها بالسلامة لأهلها وأحبابها.',
+            'اللهم ألبسها ثوب الصحة والعافية، واجعل ما أصابها كفارةً للذنوب ورفعةً في الدرجات، واحفظها بحفظك يا أرحم الراحمين.',
+            'اللهم إنا نستودعك صحتها وعافيتها، فاحفظها يا رب العالمين، وأنزل على جسدها السكينة والشفاء التام بقدرتك يا قدير.'
+        ];
+
+        // --- App State ---
+        let syncedGlobalCount = 0;
+        let totalVisits = 0;
+        let pendingDelta = 0;
+        let personalCount = 0;
+        let currentDuaIndex = 0;
+        let toastTimer = null;
+        let flushTimer = null;
+
+        // Firebase references
+        let db = null;
+        let currentUser = null;
+        let globalDocRef = null;
+        let personalDocRef = null;
+
+        // --- DOM Elements ---
+        const hawqalaBtn = document.getElementById('hawqalaBtn');
+        const rippleContainer = document.getElementById('rippleContainer');
+        const globalCounterDisplay = document.getElementById('globalCounterDisplay');
+        const visitsDisplay = document.getElementById('visitsDisplay');
+        const personalCounterDisplay = document.getElementById('personalCounterDisplay');
+        const milestoneTarget = document.getElementById('milestoneTarget');
+        const progressBar = document.getElementById('progressBar');
+        const progressText = document.getElementById('progressText');
+        const progressPercent = document.getElementById('progressPercent');
+
+        const liveStatusBadge = document.getElementById('liveStatusBadge');
+        const liveDotPing = document.getElementById('liveDotPing');
+        const liveDotSolid = document.getElementById('liveDotSolid');
+        const liveStatusText = document.getElementById('liveStatusText');
+
+        const resetBtn = document.getElementById('resetBtn');
+        const resetModal = document.getElementById('resetModal');
+        const cancelResetBtn = document.getElementById('cancelResetBtn');
+        const confirmResetBtn = document.getElementById('confirmResetBtn');
+
+        const duaText = document.getElementById('duaText');
+        const duaIndexDisplay = document.getElementById('duaIndexDisplay');
+        const prevDuaBtn = document.getElementById('prevDuaBtn');
+        const nextDuaBtn = document.getElementById('nextDuaBtn');
+        const copyDuaBtn = document.getElementById('copyDuaBtn');
+
+        const whatsappShareBtn = document.getElementById('whatsappShareBtn');
+        const copyLinkBtn = document.getElementById('copyLinkBtn');
+        const toast = document.getElementById('toast');
+        const toastMessage = document.getElementById('toastMessage');
+
+        // --- Safe Local Storage Helpers ---
+        function loadPersonalCountLocal() {
+            try {
+                const saved = parseInt(localStorage.getItem(PERSONAL_STORAGE_KEY), 10);
+                if (!isNaN(saved) && saved > 0) {
+                    personalCount = saved;
+                }
+            } catch (e) {}
+        }
+
+        function savePersonalCountLocal() {
+            try {
+                localStorage.setItem(PERSONAL_STORAGE_KEY, String(personalCount));
+            } catch (e) {}
+        }
+
+        function hasRecordedVisit() {
+            try {
+                return localStorage.getItem(VISIT_STORAGE_KEY) === '1';
+            } catch (e) {
+                return false;
+            }
+        }
+
+        function markVisitRecorded() {
+            try {
+                localStorage.setItem(VISIT_STORAGE_KEY, '1');
+            } catch (e) {}
+        }
+
+        // --- Connection Status UI ---
+        function setConnectionStatus(status) {
+            if (status === 'live') {
+                liveStatusBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200/80 text-[11px] font-medium text-emerald-700';
+                liveDotPing.classList.remove('hidden');
+                liveDotSolid.className = 'relative inline-flex rounded-full h-2 w-2 bg-emerald-500';
+                liveStatusText.textContent = 'تحديث مباشر';
+            } else if (status === 'connecting') {
+                liveStatusBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200/80 text-[11px] font-medium text-amber-700';
+                liveDotPing.classList.add('hidden');
+                liveDotSolid.className = 'relative inline-flex rounded-full h-2 w-2 bg-amber-500';
+                liveStatusText.textContent = 'جاري الاتصال...';
+            } else {
+                liveStatusBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-gray-100 border border-gray-200 text-[11px] font-medium text-gray-600';
+                liveDotPing.classList.add('hidden');
+                liveDotSolid.className = 'relative inline-flex rounded-full h-2 w-2 bg-gray-400';
+                liveStatusText.textContent = 'وضع محلي';
+            }
+        }
+
+        // --- URL Query Parameter Support (?name=...) ---
+        function checkUrlNameParam() {
+            try {
+                const params = new URLSearchParams(window.location.search);
+                const urlName = params.get('name');
+                if (urlName && urlName.trim().length > 0) {
+                    recipientName = urlName.trim().slice(0, 40);
+                }
+            } catch (e) {}
+        }
+
+        function getShareableUrl() {
+            try {
+                const url = new URL(window.location.href);
+                if (recipientName && recipientName !== 'لأختنا الغالية') {
+                    url.searchParams.set('name', recipientName);
+                }
+                return url.toString();
+            } catch (e) {
+                return window.location.href;
+            }
+        }
+
+        // --- UI Update Functions ---
+        function getMilestoneInfo(currentCount) {
+            for (let i = 0; i < COMMUNITY_MILESTONES.length; i++) {
+                if (currentCount < COMMUNITY_MILESTONES[i]) {
+                    const prev = i === 0 ? 0 : COMMUNITY_MILESTONES[i - 1];
+                    return { target: COMMUNITY_MILESTONES[i], prev: prev };
+                }
+            }
+            const nextStep = (Math.floor(currentCount / 1000000) + 1) * 1000000;
+            return { target: nextStep, prev: nextStep - 1000000 };
+        }
+
+        function getEffectiveGlobalCount() {
+            return syncedGlobalCount + pendingDelta;
+        }
+
+        function updateCounterUI() {
+            const total = getEffectiveGlobalCount();
+            globalCounterDisplay.textContent = total.toLocaleString('en-US');
+            visitsDisplay.textContent = totalVisits.toLocaleString('en-US');
+            personalCounterDisplay.textContent = personalCount.toLocaleString('en-US');
+
+            const { target, prev } = getMilestoneInfo(total);
+            milestoneTarget.textContent = target.toLocaleString('en-US');
+
+            const range = target - prev;
+            const progressInRange = Math.max(0, total - prev);
+            const percent = Math.min(100, Math.round((progressInRange / range) * 100));
+
+            progressBar.style.width = `${percent}%`;
+            progressPercent.textContent = `${percent}%`;
+
+            if (total === 0) {
+                progressText.textContent = 'ابدأ بالذكر لرفع العداد الجماعي';
+            } else {
+                const remaining = target - total;
+                progressText.textContent = `متبقي ${remaining.toLocaleString('en-US')} للوصول إلى ${target.toLocaleString('en-US')}`;
+            }
+        }
+
+        function showToast(message) {
+            toastMessage.textContent = message;
+            toast.classList.remove('opacity-0', 'translate-y-3');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'translate-y-3');
+            }, 2600);
+        }
+
+        // --- Firebase Initialization & Sync ---
+        async function initFirebase() {
+            setConnectionStatus('connecting');
+            try {
+                let firebaseConfig = null;
+                if (typeof __firebase_config !== 'undefined') {
+                    firebaseConfig = JSON.parse(__firebase_config);
+                } else if (GITHUB_PAGES_FIREBASE_CONFIG.apiKey && GITHUB_PAGES_FIREBASE_CONFIG.apiKey !== 'YOUR_API_KEY') {
+                    firebaseConfig = GITHUB_PAGES_FIREBASE_CONFIG;
+                } else {
+                    setConnectionStatus('offline');
+                    return;
+                }
+
+                const appId = typeof __app_id !== 'undefined' ? __app_id : 'hawqala-ahmed-khaled';
+
+                const app = initializeApp(firebaseConfig);
+                const auth = getAuth(app);
+                db = getFirestore(app);
+
+                // RULE 3: Authenticate FIRST before any Firestore operation
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    const cred = await signInWithCustomToken(auth, __initial_auth_token);
+                    currentUser = cred.user;
+                } else {
+                    const cred = await signInAnonymously(auth);
+                    currentUser = cred.user;
+                }
+
+                if (!currentUser) {
+                    setConnectionStatus('offline');
+                    return;
+                }
+
+                // RULE 1: Strict paths for public & private data
+                globalDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'hawqala_stats', 'global');
+                personalDocRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'hawqala_personal', 'stats');
+
+                // Record unique visit once per browser
+                if (!hasRecordedVisit()) {
+                    try {
+                        await setDoc(globalDocRef, { totalVisits: increment(1) }, { merge: true });
+                        markVisitRecorded();
+                    } catch (e) {
+                        console.error('Failed to increment visits:', e);
+                    }
+                }
+
+                // Listen to real-time global updates (Hawqala count & Visits)
+                onSnapshot(globalDocRef, (snapshot) => {
+                    setConnectionStatus('live');
+                    if (snapshot.exists()) {
+                        const data = snapshot.data();
+                        if (typeof data.totalCount === 'number') {
+                            syncedGlobalCount = data.totalCount;
+                        }
+                        if (typeof data.totalVisits === 'number') {
+                            totalVisits = data.totalVisits;
+                        }
+                    }
+                    updateCounterUI();
+                }, (error) => {
+                    console.error('Global listener error:', error);
+                    setConnectionStatus('offline');
+                });
+
+                // Listen to user's personal count
+                onSnapshot(personalDocRef, (snapshot) => {
+                    if (snapshot.exists()) {
+                        const data = snapshot.data();
+                        if (typeof data.count === 'number' && pendingDelta === 0 && data.count > personalCount) {
+                            personalCount = data.count;
+                            savePersonalCountLocal();
+                            updateCounterUI();
+                        }
+                    }
+                }, (error) => {
+                    console.error('Personal listener error:', error);
+                });
+
+            } catch (err) {
+                console.error('Firebase init failed:', err);
+                setConnectionStatus('offline');
+            }
+        }
+
+        // --- Batched Atomic Flush to Firestore ---
+        async function flushPendingCounts() {
+            if (pendingDelta <= 0 || !currentUser || !globalDocRef) return;
+
+            const deltaToSend = pendingDelta;
+            pendingDelta = 0;
+
+            try {
+                await setDoc(globalDocRef, { totalCount: increment(deltaToSend) }, { merge: true });
+                if (personalDocRef) {
+                    await setDoc(personalDocRef, { count: increment(deltaToSend) }, { merge: true });
+                }
+            } catch (err) {
+                console.error('Failed to flush counts:', err);
+                // Restore delta so it is not lost
+                pendingDelta += deltaToSend;
+            }
+        }
+
+        function scheduleFlush() {
+            if (flushTimer) clearTimeout(flushTimer);
+            flushTimer = setTimeout(() => {
+                flushPendingCounts();
+            }, 400);
+        }
+
+        // Flush on page hide so rapid taps right before closing aren't lost
+        document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'hidden') {
+                flushPendingCounts();
+            }
+        });
+
+        // --- Tactile Feedback & Animations ---
+        function triggerRippleAndFloat() {
+            const ripple = document.createElement('span');
+            ripple.className = 'absolute w-56 h-56 sm:w-64 sm:h-64 rounded-full border-2 border-goldAccent/70 animate-ripple';
+            rippleContainer.appendChild(ripple);
+            setTimeout(() => ripple.remove(), 650);
+
+            const floater = document.createElement('span');
+            floater.textContent = '+1';
+            floater.className = 'absolute top-2 left-1/2 font-bold text-goldAccent text-lg pointer-events-none animate-float-up';
+            rippleContainer.appendChild(floater);
+            setTimeout(() => floater.remove(), 700);
+        }
+
+        function handleIncrement() {
+            personalCount += 1;
+            pendingDelta += 1;
+            savePersonalCountLocal();
+            updateCounterUI();
+            triggerRippleAndFloat();
+            scheduleFlush();
+
+            if (navigator.vibrate) {
+                try {
+                    navigator.vibrate(15);
+                } catch (e) {}
+            }
+
+            const total = getEffectiveGlobalCount();
+            if (COMMUNITY_MILESTONES.includes(total)) {
+                showToast(`ما شاء الله! وصل الجميع إلى ${total.toLocaleString('en-US')} حوقلة`);
+            }
+        }
+
+        // --- Clipboard Helper (iframe-safe) ---
+        function copyTextToClipboard(text, successMsg) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.setAttribute('readonly', '');
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast(successMsg);
+            } catch (err) {
+                showToast('تعذر النسخ، يرجى المحاولة مرة أخرى');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        // --- Modal Controls ---
+        function openModal(modalEl) {
+            modalEl.classList.remove('hidden');
+            modalEl.classList.add('flex');
+        }
+
+        function closeModal(modalEl) {
+            modalEl.classList.add('hidden');
+            modalEl.classList.remove('flex');
+        }
+
+        // --- Event Listeners ---
+        hawqalaBtn.addEventListener('click', handleIncrement);
+
+        document.addEventListener('keydown', (e) => {
+            const isModalOpen = !resetModal.classList.contains('hidden');
+            if (isModalOpen) return;
+            if (e.code === 'Space' && document.activeElement === document.body) {
+                e.preventDefault();
+                handleIncrement();
+            }
+        });
+
+        // Reset Personal Counter Flow
+        resetBtn.addEventListener('click', () => {
+            if (personalCount === 0) {
+                showToast('عدادك الشخصي عند الصفر بالفعل');
+                return;
+            }
+            openModal(resetModal);
+        });
+
+        cancelResetBtn.addEventListener('click', () => closeModal(resetModal));
+
+        confirmResetBtn.addEventListener('click', async () => {
+            // Flush any pending increments to global first so global isn't affected
+            await flushPendingCounts();
+            personalCount = 0;
+            savePersonalCountLocal();
+            updateCounterUI();
+            closeModal(resetModal);
+            showToast('تم تصفير عدادك الشخصي');
+
+            if (currentUser && personalDocRef) {
+                try {
+                    await setDoc(personalDocRef, { count: 0 }, { merge: true });
+                } catch (e) {
+                    console.error('Error resetting personal count:', e);
+                }
+            }
+        });
+
+        resetModal.addEventListener('click', (e) => {
+            if (e.target === resetModal) closeModal(resetModal);
+        });
+
+        // Healing Dua Carousel
+        function switchDua(direction) {
+            duaText.style.opacity = '0';
+            duaText.style.transform = 'translateY(4px)';
+
+            setTimeout(() => {
+                currentDuaIndex = (currentDuaIndex + direction + HEALING_DUAS.length) % HEALING_DUAS.length;
+                duaText.textContent = HEALING_DUAS[currentDuaIndex];
+                duaIndexDisplay.textContent = `${currentDuaIndex + 1} / ${HEALING_DUAS.length}`;
+                duaText.style.opacity = '1';
+                duaText.style.transform = 'translateY(0)';
+            }, 200);
+        }
+
+        nextDuaBtn.addEventListener('click', () => switchDua(1));
+        prevDuaBtn.addEventListener('click', () => switchDua(-1));
+
+        copyDuaBtn.addEventListener('click', () => {
+            copyTextToClipboard(HEALING_DUAS[currentDuaIndex], 'تم نسخ الدعاء');
+        });
+
+        // Share Actions
+        whatsappShareBtn.addEventListener('click', () => {
+            const total = getEffectiveGlobalCount().toLocaleString('en-US');
+            const shareUrl = window.location.href;
+            const message = `🌿 حوقلة بنية الشفاء العاجل لـ ${RECIPIENT_NAME}\n\nوصلنا الآن إلى (${total}) حوقلة بفضل الله 🤍\nشاركونا ترديد "لا حول ولا قوة إلا بالله العلي العظيم" بنية إن ربنا يتم شفاءها على خير ويقومها بالسلامة بعد العملية:\n${shareUrl}`;
+            const waUrl = `https://wa.me/?text=${encodeURIComponent(message)}`;
+            window.open(waUrl, '_blank', 'noopener,noreferrer');
+        });
+
+        copyLinkBtn.addEventListener('click', () => {
+            copyTextToClipboard(window.location.href, 'تم نسخ الرابط للمشاركة');
+        });
+
+        // --- Initialize ---
+        loadPersonalCountLocal();
+        updateCounterUI();
+        initFirebase();
+    </script>
+</body>
+</html>
